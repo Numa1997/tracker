@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import useStore from '../../store/useStore'
 
-const PASSCODE = '1234'
+const PASSCODE = '19972025'
 
 const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', null, '0', 'back']
 
@@ -18,12 +18,12 @@ export default function Passcode() {
       return
     }
 
-    if (digits.length >= 4) return
+    if (digits.length >= 8) return
 
     const next = [...digits, key]
     setDigits(next)
 
-    if (next.length === 4) {
+    if (next.length === 8) {
       if (next.join('') === PASSCODE) {
         setTimeout(() => setScreen('who'), 150)
       } else {
@@ -79,7 +79,7 @@ export default function Passcode() {
 
         .passcode-indicators {
           display: flex;
-          gap: 14px;
+          gap: 10px;
         }
 
         .passcode-indicators.shake {
@@ -98,8 +98,8 @@ export default function Passcode() {
         }
 
         .passcode-dot {
-          width: 14px;
-          height: 14px;
+          width: 12px;
+          height: 12px;
           border-radius: 50%;
           border: 1.5px solid var(--color-border);
           background: transparent;
@@ -162,7 +162,7 @@ export default function Passcode() {
           <h2 className="passcode-title">Enter Passcode</h2>
 
           <div className={`passcode-indicators${shaking ? ' shake' : ''}`}>
-            {[0, 1, 2, 3].map((i) => (
+            {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
               <div
                 key={i}
                 className={`passcode-dot${i < digits.length ? ' filled' : ''}`}
